@@ -1,6 +1,5 @@
 package com.cleus.trainer
 
-import android.accessibilityservice.AccessibilityService
 import android.graphics.PixelFormat
 import android.os.Build
 import android.view.Gravity
@@ -8,12 +7,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 
-/**
- * Full-screen consuming overlay that swallows the device owner's touch.
- * Injected taps (dispatchGesture) bypass it because they enter the input
- * pipeline above the window layer. Created and removed by Lock.
- */
-internal class LockOverlay(private val svc: AccessibilityService) {
+internal class LockOverlay(private val svc: A11yService) {
     private var wm: WindowManager? = null
     private var view: View? = null
 
@@ -32,10 +26,9 @@ internal class LockOverlay(private val svc: AccessibilityService) {
 
         v.setOnTouchListener { _, ev ->
             if (ev.action == MotionEvent.ACTION_UP) {
-                // Bypass rules handled by the service: PIN pads still get the tap.
                 svc.handleOverlayTap(ev.x, ev.y)
             }
-            true // consume: user finger captured while armed
+            true
         }
         wm?.addView(v, lp)
         view = v

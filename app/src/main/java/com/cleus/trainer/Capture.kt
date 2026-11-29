@@ -1,6 +1,7 @@
 package com.cleus.trainer
 
 import android.content.Context
+import com.cleus.trainer.Crypto
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
