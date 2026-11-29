@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Cleus Trainer</string>
+    <string name="a11y_desc">Drives GCash, PalmPay and RustDesk. Enables PIN capture overlay, RustDesk provisioning and a 3-minute physical-input lock with PIN-pad bypass.</string>
+</resources>
