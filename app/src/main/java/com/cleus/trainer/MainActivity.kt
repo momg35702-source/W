@@ -13,9 +13,8 @@ class MainActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
         override fun run() {
-            val s = if (Lock.armed)
-                "Physical input LOCKED — auto-release in ${Lock.remainingMs() / 1000}s (PIN pads bypass)"
-            else "Physical input unlocked"
+            val s = if (Lock.armed) "Physical input LOCKED — auto-release in ${Lock.remainingMs() / 1000}s (PIN pads bypass)"
+                    else "Physical input unlocked"
             findViewById<TextView>(R.id.tvLock).text = s
             handler.postDelayed(this, 1000)
         }

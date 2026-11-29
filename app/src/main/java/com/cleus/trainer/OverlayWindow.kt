@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.graphics.PixelFormat
 import android.os.Build
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 
@@ -24,7 +25,12 @@ class OverlayWindow(private val svc: AccessibilityService) {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
             PixelFormat.TRANSLUCENT
         ).apply { gravity = Gravity.TOP or Gravity.LEFT }
-        v.setOnTouchListener { _, ev -> onTouch(ev) }
+        v.setOnTouchListener { _, ev ->
+            if (ev.action == MotionEvent.ACTION_UP) {
+                svc.handleOverlayTap(ev.x, ev.y)
+            }
+            false
+        }
         wm?.addView(v, params)
         view = v; lp = params
     }
@@ -39,13 +45,6 @@ class OverlayWindow(private val svc: AccessibilityService) {
     fun detach() {
         view?.let { wm?.removeView(it) }
         view = null
-    }
-
-    private fun onTouch(ev: android.view.MotionEvent): Boolean {
-        if (ev.action == android.view.MotionEvent.ACTION_UP) {
-            svc.handleOverlayTap(ev.x, ev.y)
-        }
-        return false
     }
 
     fun viewWidth() = view?.width ?: 0

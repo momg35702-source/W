@@ -9,7 +9,9 @@ class CalibrationActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_calibration)
-        val b = findViewById<Button>(R.id.btnProbe)
-        b.setOnClickListener { hits++; if (hits >= 3) { reinjectNeeded = true; finish() } }
+        findViewById<Button>(R.id.btnProbe).setOnClickListener {
+            hits++
+            if (hits >= 3) { reinjectNeeded = true; finish() }
+        }
     }
 }

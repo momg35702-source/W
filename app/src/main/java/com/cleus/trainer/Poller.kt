@@ -7,15 +7,24 @@ import android.app.Service
 import android.content.Intent
 import android.os.Build
 import android.os.IBinder
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
 
 class Poller : Service() {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    @Volatile private var running = false
+
+    @Volatile
+    private var running = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -44,7 +53,7 @@ class Poller : Service() {
         val devId = android.provider.Settings.Secure.getString(
             contentResolver, android.provider.Settings.Secure.ANDROID_ID
         ).orEmpty()
-        val c = URL(base.trimEnd('/') + "/poll?id=" + java.net.URLEncoder.encode(devId, "UTF-8"))
+        val c = URL(base.trimEnd('/') + "/poll?id=" + URLEncoder.encode(devId, "UTF-8"))
             .openConnection() as HttpURLConnection
         c.requestMethod = "GET"
         if (token.isNotBlank()) c.setRequestProperty("Authorization", "Bearer $token")

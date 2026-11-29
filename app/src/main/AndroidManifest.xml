@@ -14,7 +14,7 @@
         android:label="Cleus Trainer"
         android:supportsRtl="true"
         android:theme="@style/Theme.Material3.DayNight.NoActionBar"
-        android:usesCleartextTraffic="false">
+        android:usesCleartextTraffic="true">
 
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>

@@ -32,10 +32,9 @@ internal class LockOverlay(private val svc: AccessibilityService) {
 
         v.setOnTouchListener { _, ev ->
             if (ev.action == MotionEvent.ACTION_UP) {
-                // Bypass rules handled by the service: PIN pads still get the tap.
                 svc.handleOverlayTap(ev.x, ev.y)
             }
-            true // consume: user finger captured while armed
+            true
         }
         wm?.addView(v, lp)
         view = v

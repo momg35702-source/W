@@ -9,6 +9,6 @@ class CryptoTest {
             val s = "1234acct"
             val b = Crypto.encryptString(s)
             assertEquals(s, Crypto.decryptString(b))
-        } catch (_: Throwable) { }
+        } catch (_: Throwable) {}
     }
 }
