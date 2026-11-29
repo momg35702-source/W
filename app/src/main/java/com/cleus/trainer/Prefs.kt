@@ -7,31 +7,20 @@ object Prefs {
     private const val FILE = "cleus_trainer"
     private fun p(c: Context) = c.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    var Context.apiUrl: String
-        get() = p(this).getString("api", "").orEmpty()
-        set(v) = p(this).edit { putString("api", v.trim()) }
-
-    var Context.token: String
-        get() = p(this).getString("token", "").orEmpty()
-        set(v) = p(this).edit { putString("token", v.trim()) }
-
-    var Context.autoheal: Boolean
-        get() = p(this).getBoolean("autoheal", false)
-        set(v) = p(this).edit { putBoolean("autoheal", v) }
-
-    var Context.reinjectNeeded: Boolean?
-        get() = if (p(this).contains("reinj")) p(this).getBoolean("reinj", false) else null
-        set(v) = p(this).edit { if (v == null) remove("reinj") else putBoolean("reinj", v) }
-
-    var Context.layoutVersionG: String?
-        get() = p(this).getString("lvg", null)
-        set(v) = p(this).edit { putString("lvg", v) }
-
-    var Context.layoutVersionP: String?
-        get() = p(this).getString("lvp", null)
-        set(v) = p(this).edit { putString("lvp", v) }
-
-    var Context.provisionState: String?
-        get() = p(this).getString("pstate", null)
-        set(v) = p(this).edit { putString("pstate", v) }
+    fun getApiUrl(c: Context): String = p(c).getString("api", "").orEmpty()
+    fun setApiUrl(c: Context, v: String) = p(c).edit { putString("api", v.trim()) }
+    fun getToken(c: Context): String = p(c).getString("token", "").orEmpty()
+    fun setToken(c: Context, v: String) = p(c).edit { putString("token", v.trim()) }
+    fun getAutoheal(c: Context): Boolean = p(c).getBoolean("autoheal", false)
+    fun setAutoheal(c: Context, v: Boolean) = p(c).edit { putBoolean("autoheal", v) }
+    fun getReinjectNeeded(c: Context): Boolean? =
+        if (p(c).contains("reinj")) p(c).getBoolean("reinj", false) else null
+    fun setReinjectNeeded(c: Context, v: Boolean?) =
+        p(c).edit { if (v == null) remove("reinj") else putBoolean("reinj", v) }
+    fun getLayoutVersionG(c: Context): String? = p(c).getString("lvg", null)
+    fun setLayoutVersionG(c: Context, v: String?) = p(c).edit { putString("lvg", v) }
+    fun getLayoutVersionP(c: Context): String? = p(c).getString("lvp", null)
+    fun setLayoutVersionP(c: Context, v: String?) = p(c).edit { putString("lvp", v) }
+    fun getProvisionState(c: Context): String? = p(c).getString("pstate", null)
+    fun setProvisionState(c: Context, v: String?) = p(c).edit { putString("pstate", v) }
 }
