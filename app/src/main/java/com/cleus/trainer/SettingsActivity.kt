@@ -13,11 +13,17 @@ class SettingsActivity : AppCompatActivity() {
         val url = findViewById<EditText>(R.id.etUrl)
         val tok = findViewById<EditText>(R.id.etToken)
         val heal = findViewById<Switch>(R.id.swHeal)
-        url.setText(apiUrl); tok.setText(token); heal.isChecked = autoheal
+
+        // Read from Prefs
+        url.setText(Prefs.getApiUrl(this))
+        tok.setText(Prefs.getToken(this))
+        heal.isChecked = Prefs.getAutoheal(this)
+
         findViewById<Button>(R.id.btnSave).setOnClickListener {
-            apiUrl = url.text.toString()
-            token = tok.text.toString()
-            autoheal = heal.isChecked
+            // Write to Prefs
+            Prefs.setApiUrl(this, url.text.toString())
+            Prefs.setToken(this, tok.text.toString())
+            Prefs.setAutoheal(this, heal.isChecked)
             finish()
         }
     }

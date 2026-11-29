@@ -11,7 +11,10 @@ class CalibrationActivity : AppCompatActivity() {
         setContentView(R.layout.activity_calibration)
         findViewById<Button>(R.id.btnProbe).setOnClickListener {
             hits++
-            if (hits >= 3) { reinjectNeeded = true; finish() }
+            if (hits >= 3) {
+                Prefs.setReinjectNeeded(this, true)
+                finish()
+            }
         }
     }
 }
