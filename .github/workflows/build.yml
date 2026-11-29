@@ -16,20 +16,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
       - name: Accept SDK licenses
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
       - name: Ensure keystore secret
         if: env.KEYSTORE_B64 == ''
         run: echo "KEYSTORE_B64 not set — debug only build"
       - name: Decode keystore
         if: env.KEYSTORE_B64 != ''
-        run: |
-          echo "$KEYSTORE_B64" | base64 -d > cleus.keystore
-      - name: chmod gradlew
-        run: chmod +x ./gradlew || true
+        run: echo "$KEYSTORE_B64" | base64 -d > cleus.keystore
       - name: Assemble + tests + lint
-        run: ./gradlew assembleDebug testDebugUnitTest lintDebug --stacktrace
+        run: gradle assembleDebug testDebugUnitTest lintDebug --stacktrace --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
