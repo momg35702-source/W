@@ -1,0 +1,37 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Ensure keystore secret
+        if: ${{ secrets.KEYSTORE_B64 == '' }}
+        run: echo "KEYSTORE_B64 not set — debug only build"
+      - name: Decode keystore
+        if: ${{ secrets.KEYSTORE_B64 != '' }}
+        run: |
+          echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > cleus.keystore
+      - name: chmod gradlew
+        run: chmod +x ./gradlew || true
+      - name: Assemble + tests + lint
+        run: ./gradlew assembleDebug testDebugUnitTest lintDebug --stacktrace
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/*.apk
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: app/build/reports/tests/
