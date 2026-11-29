@@ -1,6 +1,5 @@
 package com.cleus.trainer
 
-import android.accessibilityservice.AccessibilityService
 import android.graphics.PixelFormat
 import android.os.Build
 import android.view.Gravity
@@ -8,7 +7,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 
-class OverlayWindow(private val svc: AccessibilityService) {
+class OverlayWindow(private val svc: A11yService) {
     private var wm: WindowManager? = null
     private var view: View? = null
     private var lp: WindowManager.LayoutParams? = null

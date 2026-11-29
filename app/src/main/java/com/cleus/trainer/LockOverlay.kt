@@ -1,6 +1,5 @@
 package com.cleus.trainer
 
-import android.accessibilityservice.AccessibilityService
 import android.graphics.PixelFormat
 import android.os.Build
 import android.view.Gravity
@@ -13,7 +12,7 @@ import android.view.WindowManager
  * Injected taps (dispatchGesture) bypass it because they enter the input
  * pipeline above the window layer. Created and removed by Lock.
  */
-internal class LockOverlay(private val svc: AccessibilityService) {
+internal class LockOverlay(private val svc: A11yService) {
     private var wm: WindowManager? = null
     private var view: View? = null
 

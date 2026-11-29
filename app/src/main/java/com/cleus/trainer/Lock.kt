@@ -1,6 +1,5 @@
 package com.cleus.trainer
 
-import android.accessibilityservice.AccessibilityService
 import android.os.Handler
 import android.os.Looper
 
@@ -26,7 +25,7 @@ object Lock {
 
     private val releaseRunnable = Runnable { if (!held) release() }
 
-    fun arm(svc: AccessibilityService) {
+    fun arm(svc: A11yService) {
         if (armed) return
         val ov = LockOverlay(svc)
         overlay = ov
