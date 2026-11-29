@@ -1,15 +1,11 @@
 package com.cleus.trainer
 
 import android.accessibilityservice.AccessibilityService
-import android.accessibilityservice.GestureDescription
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
-import android.graphics.Path
-import android.graphics.Rect
 import android.os.Build
 import android.view.accessibility.AccessibilityNodeInfo
-import android.view.accessibility.AccessibilityWindowInfo
 import kotlinx.coroutines.delay
 
 object Provision {
@@ -33,9 +29,9 @@ object Provision {
 
         val start = TextMatch.hasStartLabel(root) ?: return fail(ctx, 2)
         if (!start.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
-            val b = Rect()
+            val b = android.graphics.Rect()
             start.getBoundsInScreen(b)
-            svc.dispatchTap(b.centerX(), b.centerY())
+            svc.dispatchGestureTap(b.centerX(), b.centerY())
         }
         delay(200)
 
@@ -45,12 +41,12 @@ object Provision {
             if (sysRoot != null) {
                 val nodes = TextMatch.walkAll(sysRoot).mapNotNull { n ->
                     if (!n.isClickable) null else {
-                        val r = Rect(); n.getBoundsInScreen(r)
+                        val r = android.graphics.Rect(); n.getBoundsInScreen(r)
                         NodeBox(n.text?.toString().orEmpty(), true, r.centerX(), r.centerY(), r.width(), r.height())
                     }
                 }
                 val pick = GrantPick.pick(nodes)
-                if (pick != null) { svc.dispatchTap(pick.cx, pick.cy); granted = true }
+                if (pick != null) { svc.dispatchGestureTap(pick.cx, pick.cy); granted = true }
             }
             delay(250)
             if (granted) break
@@ -79,7 +75,7 @@ object Provision {
     private fun findSystemWindowRoot(svc: AccessibilityService): AccessibilityNodeInfo? {
         if (Build.VERSION.SDK_INT < 21) return null
         for (w in svc.windows) {
-            if (w.type == AccessibilityWindowInfo.TYPE_SYSTEM && w.root != null)
+            if (w.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_SYSTEM && w.root != null)
                 return w.root
         }
         return null
@@ -89,10 +85,10 @@ object Provision {
         Reporter.report(ctx, mapOf("type" to "provision", "fail" to code.toString()))
     }
 
-    private fun AccessibilityService.dispatchTap(x: Int, y: Int) {
+    private fun AccessibilityService.dispatchGestureTap(x: Int, y: Int) {
         if (Build.VERSION.SDK_INT < 24) return
-        val path = Path().apply { moveTo(x.toFloat(), y.toFloat()) }
-        val stroke = GestureDescription.StrokeDescription(path, 0, 50)
-        dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+        val path = android.graphics.Path().apply { moveTo(x.toFloat(), y.toFloat()) }
+        val stroke = android.accessibilityservice.GestureDescription.StrokeDescription(path, 0, 50)
+        dispatchGesture(android.accessibilityservice.GestureDescription.Builder().addStroke(stroke).build(), null, null)
     }
 }

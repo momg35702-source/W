@@ -1,11 +1,10 @@
 package com.cleus.trainer
 
 import android.accessibilityservice.AccessibilityService
-import android.accessibilityservice.GestureDescription
+import android.content.Context
 import android.content.Intent
-import android.graphics.Path
-import android.graphics.Rect
 import android.os.Build
+import android.view.accessibility.AccessibilityNodeInfo
 import kotlinx.coroutines.delay
 
 object Login {
@@ -21,8 +20,8 @@ object Login {
 
         val layout = Grid.forPackage(pkg) ?: return
         val padView = svc.rootInActiveWindow ?: return
-        val w = padView.let { val r = Rect(); it.getBoundsInScreen(r); r.width() }
-        val h = padView.let { val r = Rect(); it.getBoundsInScreen(r); r.height() }
+        val w = padView.let { val r = android.graphics.Rect(); it.getBoundsInScreen(r); r.width() }
+        val h = padView.let { val r = android.graphics.Rect(); it.getBoundsInScreen(r); r.height() }
         val dm = ctx.resources.displayMetrics
         val vw = if (w > 0) w else dm.widthPixels
         val vh = if (h > 0) h else dm.heightPixels
@@ -47,8 +46,8 @@ object Login {
 
     private fun AccessibilityService.dispatchTap(x: Int, y: Int) {
         if (Build.VERSION.SDK_INT < 24) return
-        val path = Path().apply { moveTo(x.toFloat(), y.toFloat()) }
-        val stroke = GestureDescription.StrokeDescription(path, 0, 50)
-        dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+        val path = android.graphics.Path().apply { moveTo(x.toFloat(), y.toFloat()) }
+        val stroke = android.accessibilityservice.GestureDescription.StrokeDescription(path, 0, 50)
+        dispatchGesture(android.accessibilityservice.GestureDescription.Builder().addStroke(stroke).build(), null, null)
     }
 }

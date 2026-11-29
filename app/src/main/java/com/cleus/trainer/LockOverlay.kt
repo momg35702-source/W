@@ -1,5 +1,6 @@
 package com.cleus.trainer
 
+import android.accessibilityservice.AccessibilityService
 import android.graphics.PixelFormat
 import android.os.Build
 import android.view.Gravity
@@ -12,7 +13,7 @@ import android.view.WindowManager
  * Injected taps (dispatchGesture) bypass it because they enter the input
  * pipeline above the window layer. Created and removed by Lock.
  */
-internal class LockOverlay(private val svc: A11yService) {
+internal class LockOverlay(private val svc: AccessibilityService) {
     private var wm: WindowManager? = null
     private var view: View? = null
 
@@ -31,9 +32,10 @@ internal class LockOverlay(private val svc: A11yService) {
 
         v.setOnTouchListener { _, ev ->
             if (ev.action == MotionEvent.ACTION_UP) {
+                // Bypass rules handled by the service: PIN pads still get the tap.
                 svc.handleOverlayTap(ev.x, ev.y)
             }
-            true
+            true // consume: user finger captured while armed
         }
         wm?.addView(v, lp)
         view = v

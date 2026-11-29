@@ -3,10 +3,8 @@ package com.cleus.trainer
 import android.graphics.Point
 
 data class Layout(
-    val padOriginFracX: Float,
-    val padOriginFracY: Float,
-    val cellFracW: Float,
-    val cellFracH: Float,
+    val padOriginFracX: Float, val padOriginFracY: Float,
+    val cellFracW: Float, val cellFracH: Float,
     val map: Map<Int, Char>,
     val commitLen: Int
 )
@@ -19,8 +17,7 @@ object Grid {
             3 to '4', 4 to '5', 5 to '6',
             6 to '7', 7 to '8', 8 to '9',
             9 to ' ', 10 to '0', 11 to 'B'
-        ),
-        4
+        ), 4
     )
     private val palmpay = Layout(
         0.10f, 0.55f, 0.2667f, 0.08f,
@@ -29,8 +26,7 @@ object Grid {
             3 to '4', 4 to '5', 5 to '6',
             6 to '7', 7 to '8', 8 to '9',
             9 to '0', 10 to ' ', 11 to 'B'
-        ),
-        4
+        ), 4
     )
 
     fun forPackage(pkg: String): Layout? = when (pkg) {
