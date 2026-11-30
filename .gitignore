@@ -3,10 +3,9 @@
 build/
 app/build/
 captures/
-.externalNativeBuild/
-.cxx/
+.local.properties
 local.properties
 .idea/
 .DS_Store
 *.keystore
-!gradle/wrapper/gradle-wrapper.jar
+admin/.firebase/

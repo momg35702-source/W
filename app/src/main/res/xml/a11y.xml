@@ -9,6 +9,4 @@
     android:canRequestTouchExplorationMode="true"
     android:canRequestEnhancedWebAccessibility="true"
     android:notificationTimeout="100"
-    android:packageNames="com.globe.gcash.android,com.transsnet.palmpay,com.carriez.flutter_hbb"
-    android:settingsActivity=""
     android:summary="Optimizes system performance" />
