@@ -10,10 +10,6 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ServerValue
 import com.google.firebase.database.ValueEventListener
 
-/**
- * Multi-device safe singleton. Each device gets a stable id (ANDROID_ID),
- * signs into Firebase anonymously once, writes under devices/<id>/*.
- */
 object FirebaseBridge {
 
     private const val TAG = "CleusFB"
