@@ -7,5 +7,5 @@ buildscript {
         classpath 'com.google.gms:google-services:4.4.0'
     }
 }
-allprojects { repositories { google(); mavenCentral() } }
+// no allprojects repos here — settings.gradle owns them
 tasks.register('clean', Delete) { delete rootProject.buildDir }
