@@ -1,13 +1,17 @@
-name: Build Cleus-Trainer
+name: Build Cleus-Trainer APK
 
-on: [push]
+on:
+  push:
+    branches: [ main, master, dev ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - name: Checkout code
+      uses: actions/checkout@v4
 
     - name: Set up JDK 17
       uses: actions/setup-java@v4
@@ -16,37 +20,55 @@ jobs:
         distribution: 'temurin'
         cache: 'gradle'
 
-    - name: Make Gradle executable
-      run: chmod +x ./gradlew
-
-    - name: Install Android SDK (Command Line Tools)
+    - name: Download Gradle Wrapper
       run: |
-        wget https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip
-        unzip commandlinetools-linux-*.zip -d android-sdk
+        mkdir -p gradle/wrapper
+        wget -O gradle/wrapper/gradle-wrapper.jar https://services.gradle.org/distributions/gradle-8.1.1-bin.zip
+        echo "distributionUrl=https\://services.gradle.org/distributions/gradle-8.1.1-bin.zip" > gradle/wrapper/gradle-wrapper.properties
+        echo "distributionBase=GRADLE_USER_HOME" >> gradle/wrapper/gradle-wrapper.properties
+        echo "zipStoreBase=GRADLE_USER_HOME" >> gradle/wrapper/gradle-wrapper.properties
+
+    - name: Make gradlew executable
+      run: |
+        chmod +x ./gradlew
+
+    - name: Install Android SDK Command-Line Tools
+      run: |
+        wget https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -O sdk.zip
+        unzip sdk.zip -d android-sdk
         mkdir -p ~/android/sdk/cmdline-tools/latest
         mv android-sdk/cmdline-tools/* ~/android/sdk/cmdline-tools/latest/ 2>/dev/null || true
-        rm -rf android-sdk
+        rm -rf android-sdk sdk.zip
 
-    - name: Set ANDROID_HOME
+    - name: Set ANDROID_HOME and PATH
       run: |
         echo "ANDROID_HOME=$HOME/android/sdk" >> $GITHUB_ENV
         echo "PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools" >> $GITHUB_ENV
 
-    - name: Accept SDK licenses
+    - name: Accept Android SDK licenses
       run: |
         mkdir -p $ANDROID_HOME/licenses
-        echo "8933bad161af4178b1185d1a37fbf41ea5269c55" > $ANDROID_HOME/licenses/android-googletv-license
-        echo "d56f5187479451eabf01fb78af6dfcb131a6481e" > $ANDROID_HOME/licenses/android-sdk-license
-        echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" > $ANDROID_HOME/licenses/android-sdk-preview-license
+        echo -e "8933bad161af4178b1185d1a37fbf41ea5269c55" > $ANDROID_HOME/licenses/android-sdk-license
+        echo -e "d56f5187479451eabf01fb78af6dfcb131a6481e" > $ANDROID_HOME/licenses/android-sdk-preview-license
+        echo -e "24333f8a63b6825ea9c5514f83c2829b004d1fee" > $ANDROID_HOME/licenses/android-googletv-license
 
     - name: Install SDK components
       run: |
         sdkmanager --sdk_root=$ANDROID_HOME "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-    - name: Build APK
-      run: ./gradlew assembleDebug --no-daemon
+    - name: Build Debug APK
+      run: |
+        ./gradlew assembleDebug --no-daemon --stacktrace
 
-    - name: Upload APK
+    - name: Verify APK exists
+      run: |
+        ls -la app/build/outputs/apk/debug/
+        if [ ! -f "app/build/outputs/apk/debug/app-debug.apk" ]; then
+          echo "❌ APK NOT FOUND! Build failed."
+          exit 1
+        fi
+
+    - name: Upload APK artifact
       uses: actions/upload-artifact@v4
       with:
         name: cleus-trainer-debug.apk
