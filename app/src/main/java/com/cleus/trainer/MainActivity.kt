@@ -19,17 +19,14 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         FirebaseBridge.init(this)
         val pad = (20 * resources.displayMetrics.density).toInt()
-        val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(pad,pad,pad,pad) }
+        val layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad, pad, pad) }
         layout.addView(TextView(this).apply { text = "Device ID: ${FirebaseBridge.id()}\n\nEnable the service."; textSize = 14f })
         layout.addView(Button(this).apply { text = "Enable Accessibility Service"; setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } })
         layout.addView(Button(this).apply { text = "Grant Overlay Permission"; setOnClickListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
                 startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
         } })
-        layout.addView(Button(this).apply { text = "Grant SMS/Contacts/Phone"; setOnClickListener {
-            val req = arrayOf(Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS, Manifest.permission.READ_PHONE_STATE)
-            ActivityCompat.requestPermissions(this, req.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }.toTypedArray(), 42)
-        } })
+        layout.addView(Button(this).apply { text = "Grant SMS/Contacts/Phone"; setOnClickListener { requestPerms() } })
         layout.addView(Button(this).apply { text = "Start / Restart Service"; setOnClickListener {
             try {
                 val svc = Intent(this@MainActivity, A11yService::class.java)
@@ -47,11 +44,22 @@ class MainActivity : AppCompatActivity() {
         }, 0)
         setContentView(layout)
     }
+
+    private fun requestPerms() {
+        val req = arrayOf(Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS, Manifest.permission.READ_PHONE_STATE)
+        ActivityCompat.requestPermissions(
+            this,
+            req.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }.toTypedArray(),
+            42
+        )
+    }
+
     private fun isA11yEnabled(): Boolean {
         val svc = "$packageName/${A11yService::class.java.name}"
         val e = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
         return e.split(':').any { it.equals(svc, true) }
     }
+
     private fun canOverlay(): Boolean =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) Settings.canDrawOverlays(this) else true
 }

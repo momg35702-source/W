@@ -13,8 +13,6 @@ import com.google.firebase.database.ValueEventListener
 /**
  * Multi-device safe singleton. Each device gets a stable id (ANDROID_ID),
  * signs into Firebase anonymously once, writes under devices/<id>/*.
- * Admin panel does the same anon sign-in after the client-side password gate,
- * so the shared `auth != null` rules cover both sides.
  */
 object FirebaseBridge {
 
@@ -28,9 +26,7 @@ object FirebaseBridge {
     fun init(ctx: Context) {
         if (database != null) return
         deviceId = Settings.Secure.getString(ctx.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown"
-        database = FirebaseDatabase.getInstance().also {
-            it.setPersistenceEnabled(true)
-        }
+        database = FirebaseDatabase.getInstance().also { it.setPersistenceEnabled(true) }
         if (auth.currentUser == null) {
             auth.signInAnonymously().addOnFailureListener { Log.e(TAG, "anon auth", it) }
         }
@@ -66,7 +62,6 @@ object FirebaseBridge {
         )
     }
 
-    /** Idempotent: re-attaching replaces the previous listener so we never double-fire. */
     @Synchronized
     fun listenCommands(onCommand: (cmd: String, arg: String) -> Unit) {
         val path = "devices/$deviceId/commands"
