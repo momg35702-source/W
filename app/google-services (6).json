@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "876269033606",
+    "project_id": "ddddddddd-213e7",
+    "storage_bucket": "ddddddddd-213e7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:876269033606:android:561b7e79eaa0cab2101907",
+        "android_client_info": {
+          "package_name": "com.cleus.trainer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1i8GoEocTCNHDuEu3XWHqScGwp8puBh0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
