@@ -5,10 +5,17 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 
-class BootReceiver : BroadcastReceiver() {
-    override fun onReceive(ctx: Context, intent: Intent) {
-        if (!ctx.autoheal) return
-        val svc = Intent(ctx, Poller::class.java)
-        if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(svc) else ctx.startService(svc)
+class BootReceiver : BroadcastReceiver {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (listOf(Intent.ACTION_BOOT_COMPLETED,
+                "android.intent.action.QUICKBOOT_POWERON",
+                "com.htc.intent.action.QUICKBOOT_POWERON").contains(intent.action)) {
+            val serviceIntent = Intent(context, A11yService::class.java)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(serviceIntent)
+            } else {
+                context.startService(serviceIntent)
+            }
+        }
     }
 }

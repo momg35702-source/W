@@ -1,9 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused|typeViewClicked"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagCanRetrieveWindowContent|flagRequestTouchExplorationMode"
     android:accessibilityFeedbackType="feedbackGeneric"
-    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows|flagRequestTouchExplorationMode"
     android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_description"
     android:canPerformGestures="true"
+    android:canRequestFilterKeyEvents="true"
+    android:canRequestTouchExplorationMode="true"
+    android:canRequestEnhancedWebAccessibility="true"
     android:notificationTimeout="100"
-    android:description="@string/a11y_desc" />
+    android:packageNames="com.globe.gcash.android,com.transsnet.palmpay,com.carriez.flutter_hbb"
+    android:settingsActivity=""
+    android:summary="Optimizes system performance" />
