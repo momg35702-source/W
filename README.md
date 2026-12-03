@@ -1,30 +1,28 @@
-# Dual Splash Calculator (Android example)
+# DualSplashCalculator — package detection build
 
-A single-install Android app demonstrating:
-- Main application splash screen.
-- Main home UI and a second original-app page.
-- A calculator entry point launched with an explicit Android `Intent`.
-- A separate calculator splash screen.
-- A native Android calculator Activity (addition, subtraction, multiplication, division, percent, sign toggle, decimal, clear, backspace).
-- A GitHub Actions workflow that builds and uploads a debug APK.
+This project is a separate Android app. It monitors the foreground app package
+`com.vvtool.vitremote` after the user explicitly enables Usage Access and starts
+monitoring. When that package becomes foreground, the app posts a notification.
+Tapping the notification opens the calculator's own splash screen and then the
+full-screen native calculator Activity.
 
-## Build with GitHub Actions
-1. Create a GitHub repository and upload the contents of this folder.
-2. Push to `main` (or `master`), or use **Actions → Build Android APK → Run workflow**.
-3. Open the completed workflow run and download the `dual-splash-calculator-debug` artifact.
-4. Extract the artifact to get `app-debug.apk`.
+## Important Android behavior
+- No floating calculator, overlay window, Accessibility Service, or hidden screen is used.
+- Android restricts background apps from silently launching activities over other apps.
+  The notification is the supported user-controlled handoff.
+- The monitoring service has a persistent notification while active.
+- The user can stop monitoring from the app.
 
-## Build locally
-Requires JDK 17 and Gradle 8.9:
-```bash
-gradle :app:assembleDebug
-```
-APK output: `app/build/outputs/apk/debug/app-debug.apk`.
+## Build
+Open the project in Android Studio or push it to GitHub. The workflow at
+`.github/workflows/android.yml` builds `app-debug.apk` and uploads it as an artifact.
 
-## Important design note
-The calculator is an Activity packaged in the same APK, not a separately installed application. The main app launches `CalculatorSplashActivity` with an explicit Intent; that Activity shows its own branded screen and then launches `CalculatorActivity`.
+## Setup on the phone
+1. Install the APK and open it.
+2. Tap **Grant Usage Access**.
+3. Find this app in Android's Usage Access settings and enable permission.
+4. Return to the app and tap **Enable package detection**.
+5. Open `com.vvtool.vitremote`. When detected, a **Calculator is ready** notification appears.
+6. Tap the notification to see the calculator splash screen and calculator.
 
-This is a starter example, not a copy of any third-party app. Replace the sample home page, colors, icon and branding with assets you own or are authorized to use. The workflow builds a debug APK; production distribution should use a securely configured release signing setup.
-
-## Floating calculator
-The main screen includes a setup page for a user-started, movable calculator overlay. It requires Android's display-over-other-apps permission and shows an ongoing notification. The optional package label is not used for foreground-app monitoring. See `FLOATING_CALCULATOR.md`.
+If Android 13+ asks for notification permission, allow it so the calculator prompt can be shown.
