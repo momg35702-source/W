@@ -1,3 +1,0 @@
--keep class com.cleus.trainer.** { *; }
--keepclassmembers class * extends android.accessibilityservice.AccessibilityService { public <init>(); }
--keepclassmembers class * extends android.content.BroadcastReceiver { public <init>(); }

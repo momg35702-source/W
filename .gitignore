@@ -1,11 +1,5 @@
-*.iml
 .gradle/
-build/
-app/build/
-captures/
-.local.properties
+**/build/
 local.properties
 .idea/
-.DS_Store
-*.keystore
-admin/.firebase/
+*.iml
